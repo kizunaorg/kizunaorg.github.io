@@ -1,0 +1,45 @@
+/* Docs in Kizuna's colours: the woodblock paper and the red cord. */
+:root {
+  --vp-font-family-base: "Instrument Sans", system-ui, sans-serif;
+  --vp-c-brand-1: #a82d26;
+  --vp-c-brand-2: #b8322a;
+  --vp-c-brand-3: #b8322a;
+  --vp-c-brand-soft: rgba(184, 50, 42, 0.12);
+  --vp-c-bg: #fbf7ee;
+  --vp-c-bg-alt: #f3ecdd;
+  --vp-c-bg-soft: #efe6d1;
+  --vp-c-bg-elv: #fbf7ee;
+  --vp-c-divider: #e4dac4;
+  --vp-c-gutter: #e4dac4;
+  --vp-c-text-1: #1f1b16;
+  --vp-c-text-2: #5b5246;
+  --vp-sidebar-bg-color: #f3ecdd;
+  --vp-code-bg: rgba(31, 27, 22, 0.06);
+}
+
+.dark {
+  --vp-c-brand-1: #ef7a70;
+  --vp-c-brand-2: #e0655a;
+  --vp-c-brand-3: #b8322a;
+  --vp-c-brand-soft: rgba(239, 122, 112, 0.14);
+  --vp-c-bg: #17140f;
+  --vp-c-bg-alt: #1e1a14;
+  --vp-c-bg-soft: #262119;
+  --vp-c-bg-elv: #211c16;
+  --vp-c-divider: #322b22;
+  --vp-c-gutter: #0f0d0a;
+  --vp-c-text-1: #efe6d1;
+  --vp-c-text-2: #bdb19b;
+  --vp-sidebar-bg-color: #1e1a14;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.VPNavBarTitle .title {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+.vp-doc h1 { font-weight: 600; }
+.vp-doc h2 { font-weight: 575; border-top: 0; }
+
+.vp-doc .steps-note { color: var(--vp-c-text-2); }

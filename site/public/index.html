@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kizuna: one reader for your novels and manga</title>
+  <meta name="description" content="Kizuna is a free, open-source reader for light novels and manga on Android and Windows. No ads, no account, and your library syncs through your own Google Drive.">
+  <meta name="theme-color" content="#efe6d1">
+  <meta property="og:title" content="Kizuna">
+  <meta property="og:description" content="One reader for your novels and manga, on Android and Windows.">
+  <meta property="og:image" content="https://ohimeee.github.io/art/hero-1600.jpg">
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion");
+      setTimeout(() => document.documentElement.classList.remove("motion"), 2500);
+    }
+  </script>
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/font.css">
+  <link rel="stylesheet" href="/landing.css">
+  <script defer src="/vendor/gsap.min.js"></script>
+  <script defer src="/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/vendor/SplitText.min.js"></script>
+  <script defer src="/vendor/DrawSVGPlugin.min.js"></script>
+  <script defer src="/landing.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="/" rel="home"><img src="/icon.png" alt="" width="32" height="32"><span>Kizuna</span></a>
+    <nav aria-label="Main">
+      <a href="/docs/getting-started">Docs</a>
+      <a href="/docs/guides/sync">Sync</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://github.com/ohimeee/Kizuna">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Opening: one chapter, two screens, tied by the cord -->
+    <section class="open" aria-labelledby="open-title">
+      <div class="open-text">
+        <h1 id="open-title" class="ts-title">Read on your phone.<br>Pick up on your PC.</h1>
+        <p class="lede">Kizuna is a free reader for light novels and manga, on Android and Windows. No ads, no account.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/ohimeee/Kizuna/releases/latest">Get it for Android</a>
+          <a class="btn quiet" href="https://github.com/ohimeee/Kizuna-Desktop/releases/latest">Get it for Windows</a>
+        </div>
+      </div>
+
+      <div class="pair">
+        <figure class="phone" aria-label="Kizuna on a phone, reading chapter 7">
+          <div class="phone-screen">
+            <div class="status"><span>9:41</span><span>Ch. 7</span></div>
+            <div class="page">
+              <h2>A Mad Tea-Party</h2>
+              <p>There was a table set out under a tree in front of the house, and the March Hare and the Hatter were having tea at it: a Dormouse was sitting between them, fast asleep.</p>
+              <p class="mark" data-cord="a">“Have some wine,” the March Hare said in an encouraging tone.</p>
+              <p>Alice looked all round the table, but there was nothing on it but tea.</p>
+            </div>
+            <div class="strip"><span>Chapter 7</span><span class="pct" data-sync-pct>35%</span></div>
+          </div>
+        </figure>
+
+        <figure class="desk" aria-label="Kizuna on Windows, open at the same paragraph">
+          <div class="win-bar"><i></i><i></i><i></i><span>Kizuna</span></div>
+          <div class="win-body">
+            <div class="win-side" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+            <div class="page wide">
+              <h2>A Mad Tea-Party</h2>
+              <p>There was a table set out under a tree in front of the house, and the March Hare and the Hatter were having tea at it: a Dormouse was sitting between them, fast asleep, and the other two were using it as a cushion, resting their elbows on it, and talking over its head.</p>
+              <p class="mark" data-cord="b">“Have some wine,” the March Hare said in an encouraging tone.</p>
+              <p>Alice looked all round the table, but there was nothing on it but tea. “I don’t see any wine,” she remarked.</p>
+            </div>
+          </div>
+          <div class="win-strip"><span>Chapter 7 · A Mad Tea-Party</span><span class="pct" data-sync-pct>35%</span></div>
+        </figure>
+
+        <svg class="cord" aria-hidden="true"><path d=""/></svg>
+      </div>
+      <p class="sample-note">Sample: <cite>Alice’s Adventures in Wonderland</cite> (1865, public domain).</p>
+    </section>
+
+    <!-- The name, at print scale -->
+    <section class="print" aria-labelledby="print-title">
+      <img src="/art/hero-1600.jpg" alt="A woodblock print: two books tied with a red cord to a phone, under a full moon" width="1600" height="640" loading="lazy">
+      <div class="print-text">
+        <h2 id="print-title" class="ts-title"><span lang="ja">絆</span> means bond.</h2>
+        <p>Most readers keep two apps: one for web novels, one for manga. Kizuna ties them together. One library, one history, one check for new chapters.</p>
+      </div>
+    </section>
+
+    <!-- Library -->
+    <section class="library" aria-labelledby="lib-title">
+      <div class="col">
+        <h2 id="lib-title" class="ts-title">One shelf for both.</h2>
+        <p>Novels and manga sit together, sorted into your own categories. Unread counts, updates and history cover everything.</p>
+      </div>
+      <div class="shelf-wrap">
+        <div class="tabs" role="tablist" aria-label="Show">
+          <button role="tab" aria-selected="true" data-filter="all">All</button>
+          <button role="tab" aria-selected="false" data-filter="novel">Novels</button>
+          <button role="tab" aria-selected="false" data-filter="manga">Manga</button>
+        </div>
+        <ul class="shelf">
+          <li data-kind="novel" style="--c:#2c4a78"><span class="spine"></span><b>Pride and Prejudice</b><small>61 chapters</small><em>12</em></li>
+          <li data-kind="manga" style="--c:#b8322a"><span class="spine"></span><b>Hokusai Manga</b><small>15 volumes</small><em>3</em></li>
+          <li data-kind="novel" style="--c:#3f6b4f"><span class="spine"></span><b>The Tale of Genji</b><small>54 chapters</small></li>
+          <li data-kind="manga" style="--c:#c9893a"><span class="spine"></span><b>Little Nemo in Slumberland</b><small>Strips 1905–1911</small><em>40</em></li>
+          <li data-kind="novel" style="--c:#6a4a7a"><span class="spine"></span><b>Frankenstein</b><small>24 chapters</small><em>5</em></li>
+          <li data-kind="novel" style="--c:#8a3a2a"><span class="spine"></span><b>Alice’s Adventures in Wonderland</b><small>12 chapters</small><em>5</em></li>
+          <li data-kind="manga" style="--c:#2f5d6b"><span class="spine"></span><b>Krazy Kat</b><small>Sundays 1916</small></li>
+          <li data-kind="novel" style="--c:#4b4038"><span class="spine"></span><b>Moby-Dick</b><small>135 chapters</small><em>88</em></li>
+        </ul>
+        <p class="sample-note">Sample titles, all public domain. Kizuna comes with no books: you add the sources you read from.</p>
+      </div>
+    </section>
+
+    <!-- Live reader settings -->
+    <section class="tune" aria-labelledby="tune-title">
+      <div class="tune-head">
+        <h2 id="tune-title" class="ts-title">Set the page the way you read.</h2>
+        <p>Fonts, size, spacing and colours, or your own. Try it here.</p>
+      </div>
+      <div class="tune-body">
+        <div class="controls" aria-label="Reader settings">
+          <div class="group" role="radiogroup" aria-label="Colours">
+            <button role="radio" aria-checked="true" data-theme="paper" class="sw paper">Paper</button>
+            <button role="radio" aria-checked="false" data-theme="sepia" class="sw sepia">Sepia</button>
+            <button role="radio" aria-checked="false" data-theme="night" class="sw night">Night</button>
+            <button role="radio" aria-checked="false" data-theme="black" class="sw black">Black</button>
+          </div>
+          <div class="group" role="radiogroup" aria-label="Font">
+            <button role="radio" aria-checked="true" data-font="serif" class="ff serif">Lora</button>
+            <button role="radio" aria-checked="false" data-font="sans" class="ff sans">Instrument Sans</button>
+          </div>
+          <label class="slider"><span>Text size <output data-out="size">19 px</output></span>
+            <input type="range" min="15" max="26" step="1" value="19" data-set="size" aria-label="Text size"></label>
+          <label class="slider"><span>Line height <output data-out="lh">1.6</output></span>
+            <input type="range" min="1.3" max="2" step="0.1" value="1.6" data-set="lh" aria-label="Line height"></label>
+          <button class="reset" type="button" data-reset>Reset</button>
+        </div>
+        <article class="reader paper" data-reader>
+          <h3>Down the Rabbit-Hole</h3>
+          <p>Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice, “without pictures or conversations?”</p>
+          <p>So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Precision: the paragraph, not just the chapter -->
+    <section class="exact" aria-labelledby="exact-title">
+      <div class="exact-pin">
+        <div class="col">
+          <h2 id="exact-title" class="ts-title">It keeps your paragraph, not just your chapter.</h2>
+          <p>Close the app mid-page and open it on the other device: you land on the line you left. Read marks and bookmarks follow too.</p>
+        </div>
+        <div class="meters" aria-hidden="true">
+          <div class="meter"><span>Phone</span><div class="track"><i data-fill></i></div><b data-num>Paragraph 41 of 118</b></div>
+          <div class="meter"><span>Windows</span><div class="track"><i data-fill></i></div><b data-num>Paragraph 41 of 118</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coverage -->
+    <figure class="sync-art">
+      <img src="/art/sync-1600.jpg" alt="A woodblock print: a laptop and a phone on a desk at night, tied by a red cord, both showing the same page" width="1600" height="640" loading="lazy">
+    </figure>
+    <section class="cover" aria-labelledby="cover-title">
+      <h2 id="cover-title" class="ts-title">What travels, and what stays.</h2>
+      <div class="lists">
+        <div>
+          <h3>Goes with you</h3>
+          <ul>
+            <li>Your library and categories</li>
+            <li>Read marks and bookmarks</li>
+            <li>Where you stopped in each chapter</li>
+            <li>History</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Stays on each device</h3>
+          <ul>
+            <li>Settings and themes</li>
+            <li>Downloaded chapters</li>
+            <li>The sources you installed</li>
+          </ul>
+        </div>
+      </div>
+      <p class="aside">Sync uses one small file per device in a hidden folder of your own Google Drive. Kizuna can’t see anything else in your Drive. <a href="/docs/guides/sync">How sync works</a></p>
+    </section>
+
+    <!-- Edge cases -->
+    <section class="edge" aria-labelledby="edge-title">
+      <img src="/art/vignette-reading.png" alt="" width="480" height="360" loading="lazy">
+      <div>
+        <h2 id="edge-title" class="ts-title">No signal on the train?</h2>
+        <p>Download chapters ahead and they open anywhere. Switch on <em>Downloaded only</em> and the library shows just what you can read offline.</p>
+        <p>If a website asks you to prove you’re human, Kizuna opens its page so you can pass the check yourself. It never tries to get around one.</p>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="private" aria-labelledby="private-title">
+      <h2 id="private-title" class="ts-title">No servers. Nothing to track.</h2>
+      <p>Kizuna has no account, no ads and no analytics. Your library lives on your devices, and the code is open for anyone to check.</p>
+      <a class="text-link" href="/privacy">Read the privacy policy</a>
+    </section>
+
+    <!-- Coming from Mihon -->
+    <section class="move" aria-labelledby="move-title">
+      <img src="/art/vignette-library.png" alt="" width="480" height="360" loading="lazy">
+      <div>
+        <h2 id="move-title" class="ts-title">Coming from Mihon?</h2>
+        <p>Kizuna reads Mihon backups. Make a backup in the app you use now, restore it in Kizuna, and your library, history and extension repos come along.</p>
+        <a class="text-link" href="/docs/guides/backups">Moving your library</a>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="get" id="download" aria-labelledby="get-title">
+      <img class="get-art" src="/art/print.gif" alt="A woodblock print being pulled: books tied with a red cord to a phone" width="640" height="360" loading="lazy">
+      <h2 id="get-title" class="ts-title">Start reading.</h2>
+      <div class="platforms">
+        <a class="platform" href="https://github.com/ohimeee/Kizuna/releases/latest">
+          <b>Android</b><span>Android 8.0 or newer. Pick the <code>arm64-v8a</code> APK for phones.</span>
+        </a>
+        <a class="platform" href="https://github.com/ohimeee/Kizuna-Desktop/releases/latest">
+          <b>Windows</b><span>Windows 10 or 11, 64-bit. Run the <code>setup.exe</code> installer; the app keeps itself up to date.</span>
+        </a>
+      </div>
+      <p class="aside">New here? <a href="/docs/getting-started">Getting started</a> walks through adding your first sources.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <a href="/docs/getting-started">Docs</a>
+      <a href="/docs/faq/general">FAQ</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://github.com/ohimeee/Kizuna">GitHub</a>
+      <a href="https://github.com/ohimeee/Kizuna/issues">Contact</a>
+    </div>
+    <p>Kizuna is open source under the Apache 2.0 license. It hosts no content: it shows what websites already publish, the way a browser does. The woodblock art was drawn in code for Kizuna.</p>
+  </footer>
+</body>
+</html>
