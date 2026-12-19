@@ -87,37 +87,90 @@ code { font-size: .9em; background: rgba(31, 27, 22, .07); padding: .1em .35em; 
 }
 .open .sample-note { text-align: center; margin-top: 1.4rem; }
 
-.page { font-family: var(--serif); color: #2a241d; }
-.page h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .7rem; }
-.page p { font-size: .84rem; line-height: 1.55; margin: 0 0 .55rem; }
-.page p.mark { background: rgba(184, 50, 42, .1); box-shadow: -8px 0 0 rgba(184, 50, 42, .1), 8px 0 0 rgba(184, 50, 42, .1); border-radius: 2px; }
+/* The two screens: Kizuna's real novel reader (sepia theme, Lora), at the app's own sizes, scaled
+   to fit by landing.js (--s). Values copied from the app (reader page, 2026-12-20). */
+.kz {
+  --page-bg: #f4ecd8; --page-fg: #5b4636;
+  --surface-container: #f9eaeb; --on-surface: #211a1b; --on-surface-variant: #574144;
+  --primary: #a53745; --outline-variant: #ddbfc3;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  position: absolute; top: 0; left: 0;
+  width: var(--w); height: var(--h);
+  transform: scale(var(--s)); transform-origin: 0 0;
+  overflow: hidden; background: var(--page-bg); color: var(--page-fg);
+  font-family: var(--font-ui); text-align: left;
+}
+/* Without the script: a fixed scale that fits the widest layout. */
+.phone .kz { --w: 360px; --h: 760px; --s: .86; }
+.desk .kz { --w: 900px; --h: 562px; --s: .86; }
+.kz-page { position: relative; height: 100%; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; font-family: "Lora", Georgia, serif; cursor: default; }
+.kz-page::-webkit-scrollbar { display: none; }
+.kz-page:focus-visible { outline: 2px solid var(--cord); outline-offset: -4px; }
+.kz article { max-width: 792px; margin: 0 auto; padding: 64px 16px 48px; font-size: 16px; line-height: 1.4; overflow-wrap: break-word; }
+.kz article p { margin: 0 0 16px; }
+.kz article p.kz-title { font-weight: 700; font-size: 1.7em; line-height: 1.25; margin-bottom: 38.4px; }
+/* The paragraph the two screens share: the cord is tied to it. Not part of the app. */
+.kz article p.here { background: rgba(184, 50, 42, .1); box-shadow: -8px 0 0 rgba(184, 50, 42, .1), 8px 0 0 rgba(184, 50, 42, .1); border-radius: 2px; transition: background-color .25s; }
+.kz-strip {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; justify-content: space-between; padding: 6px 24px 8px;
+  background: var(--page-bg); font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.kz-strip span { opacity: .85; }
+.kz-bar {
+  position: absolute; z-index: 20; color: var(--on-surface);
+  background: color-mix(in srgb, var(--surface-container) 92%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+}
+.kz:not(.bars) .kz-top { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+.kz:not(.bars) .kz-bottom { transform: translateY(100%); opacity: 0; visibility: hidden; }
+.kz:not(.bars) .kz-seek { transform: translate(100%, -50%); opacity: 0; visibility: hidden; }
+.kz-top { top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 4px; padding: 0 8px; }
+.kz-titles { flex: 1; min-width: 0; margin-left: 4px; }
+.kz-t1, .kz-t2 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.kz-t1 { font-size: 16px; font-weight: 500; line-height: 24px; }
+.kz-t2 { font-size: 12px; line-height: 16px; color: var(--on-surface-variant); }
+.kz-bottom { bottom: 0; left: 0; right: 0; height: 64px; display: flex; justify-content: space-evenly; align-items: center; }
+.kz-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border: 0; border-radius: 50%; padding: 0; background: none; color: var(--on-surface-variant); font: inherit;
+}
+.kz-btn svg { width: 24px; height: 24px; fill: currentColor; }
+button.kz-btn { cursor: pointer; }
+button.kz-btn:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
+button.kz-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.kz-btn .on, .kz-btn[aria-pressed="true"] .off { display: none; }
+.kz-btn[aria-pressed="true"] { color: var(--primary); }
+.kz-btn[aria-pressed="true"] .on { display: block; }
+.kz-seek {
+  top: 50%; right: 4px; transform: translateY(-50%);
+  width: 30px; height: 60%; border-radius: 15px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0;
+  font-size: 12px; font-weight: 500; line-height: 16px; font-variant-numeric: tabular-nums;
+}
+.kz-rail { position: relative; flex: 1; width: 30px; margin: 8px 0; cursor: pointer; touch-action: none; }
+.kz-rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%); border-radius: 2px; background: var(--outline-variant); }
+.kz-rail i { position: absolute; left: 50%; top: 0; width: 4px; height: var(--p, 0%); transform: translateX(-50%); border-radius: 2px; background: var(--primary); }
+.kz-rail b { position: absolute; left: 50%; top: var(--p, 0%); width: 16px; height: 16px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--primary); box-shadow: 0 1px 3px rgb(0 0 0 / .3); }
 
 .phone {
-  margin: 0; width: 100%; aspect-ratio: 9 / 18.5;
-  background: var(--ink); border-radius: 38px; padding: 10px;
+  margin: 0; width: 100%; aspect-ratio: 9 / 19;
+  background: var(--ink); border-radius: 38px; padding: 9px;
   box-shadow: 0 30px 60px -30px rgba(31, 27, 22, .55);
 }
-.phone-screen { height: 100%; border-radius: 29px; background: #f6efe1; display: flex; flex-direction: column; overflow: hidden; }
-.status { display: flex; justify-content: space-between; font-size: .7rem; color: var(--ink-2); padding: .7rem 1.2rem .3rem; }
-.phone .page { flex: 1; padding: .9rem 1.2rem; overflow: hidden; }
-.strip, .win-strip { display: flex; justify-content: space-between; font-size: .7rem; color: var(--ink-2); padding: .55rem 1.2rem .9rem; font-variant-numeric: tabular-nums; }
+.phone-screen { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: #f4ecd8; }
+.phone .cam { position: absolute; z-index: 30; top: 9px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #111; pointer-events: none; }
 
 .desk {
   margin: 0; width: 100%;
-  background: #f6efe1; border-radius: 12px; overflow: hidden;
+  background: #f4ecd8; border-radius: 8px; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(31, 27, 22, .25), 0 30px 60px -30px rgba(31, 27, 22, .55);
 }
-.win-bar { display: flex; align-items: center; gap: 6px; padding: .55rem .8rem; background: var(--paper-2); font-size: .75rem; color: var(--ink-2); }
-.win-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(31, 27, 22, .18); }
-.win-bar span { margin-left: .5rem; }
-.win-body { display: flex; min-height: 420px; }
-.win-side { width: 54px; background: #ece2cb; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 18px; }
-.win-side b { width: 20px; height: 20px; border-radius: 6px; background: rgba(31, 27, 22, .14); }
-.win-side b:first-child { background: var(--cord); opacity: .8; }
-.desk .page { flex: 1; padding: 1.6rem 2.4rem; max-width: 34rem; margin: 0 auto; }
-.desk .page p { font-size: .95rem; }
-.desk .page h2 { font-size: 1.25rem; }
-.win-strip { border-top: 1px solid rgba(31, 27, 22, .1); padding: .55rem 1rem; }
+.win-title { display: flex; align-items: center; gap: 10px; height: 32px; padding-left: 12px; background: #f3f3f3; border-bottom: 1px solid #e5e5e5; font: 12px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: #1a1a1a; }
+.win-title svg { margin-left: auto; width: 138px; height: 16px; flex: none; fill: none; stroke: #1a1a1a; stroke-width: 1; }
+.win-screen { position: relative; aspect-ratio: 16 / 10; }
 
 .cord { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .cord path { fill: none; stroke: var(--cord); stroke-width: 3.5; stroke-linecap: round; }
@@ -248,8 +301,7 @@ code { font-size: .9em; background: rgba(31, 27, 22, .07); padding: .1em .35em; 
   .pair { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 2rem; }
   .phone { width: min(280px, 78vw); }
   .desk { width: 100%; }
-  .win-side { display: none; }
-  .desk .page { padding: 1.2rem 1.4rem; }
+  .win-screen { aspect-ratio: 4 / 3; }
   .print-text, .library, .tune-body, .exact-pin, .edge, .move, .lists, .cover { grid-template-columns: minmax(0, 1fr); }
   .cover .aside { grid-column: auto; }
   .move img { order: 0; }
