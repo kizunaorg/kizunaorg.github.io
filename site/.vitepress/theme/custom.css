@@ -1,45 +1,253 @@
-/* Docs in Kizuna's colours: the woodblock paper and the red cord. */
+/* Docs in Kizuna's own look: woodblock paper, ink lines, square corners and hard print shadows,
+   so they read as part of the landing page rather than the stock VitePress theme. */
 :root {
+  --paper: #efe6d1;
+  --paper-2: #e6dbc1;
+  --paper-3: #f6f0e2;
+  --ink: #1f1b16;
+  --ink-2: #5b5246;
+  --indigo: #2c4a78;
+  --cord: #b8322a;
+  --print: 4px 4px 0 var(--ink);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .17 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --divider-art: url("/art/divider.png");
+
   --vp-font-family-base: "Instrument Sans", system-ui, sans-serif;
   --vp-c-brand-1: #a82d26;
   --vp-c-brand-2: #b8322a;
   --vp-c-brand-3: #b8322a;
   --vp-c-brand-soft: rgba(184, 50, 42, 0.12);
-  --vp-c-bg: #fbf7ee;
-  --vp-c-bg-alt: #f3ecdd;
-  --vp-c-bg-soft: #efe6d1;
-  --vp-c-bg-elv: #fbf7ee;
-  --vp-c-divider: #e4dac4;
-  --vp-c-gutter: #e4dac4;
-  --vp-c-text-1: #1f1b16;
-  --vp-c-text-2: #5b5246;
-  --vp-sidebar-bg-color: #f3ecdd;
-  --vp-code-bg: rgba(31, 27, 22, 0.06);
+  --vp-c-bg: var(--paper);
+  --vp-c-bg-alt: var(--paper);
+  --vp-c-bg-soft: var(--paper-2);
+  --vp-c-bg-elv: var(--paper-3);
+  --vp-c-divider: rgba(31, 27, 22, 0.16);
+  --vp-c-gutter: rgba(31, 27, 22, 0.16);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-2);
+  --vp-c-text-3: #7d7262;
+  --vp-sidebar-bg-color: var(--paper);
+  --vp-nav-bg-color: var(--paper);
+  --vp-code-bg: rgba(31, 27, 22, 0.07);
+  --vp-code-color: #8c2620;
+  --vp-c-tip-1: var(--indigo);
+  --vp-c-tip-soft: rgba(44, 74, 120, 0.1);
+  --vp-c-danger-1: var(--cord);
+  --vp-c-danger-soft: rgba(184, 50, 42, 0.1);
 }
 
+/* Dark: the same print at night, ink paper with cream lines. */
 .dark {
+  --paper: #17140f;
+  --paper-2: #211c16;
+  --paper-3: #1c1812;
+  --ink: #efe6d1;
+  --ink-2: #bdb19b;
+  --indigo: #9db4dc;
+  --cord: #e0655a;
+  --print: 4px 4px 0 rgba(239, 230, 209, 0.85);
+  --divider-art: url("/art/divider-dark.png");
+
   --vp-c-brand-1: #ef7a70;
   --vp-c-brand-2: #e0655a;
   --vp-c-brand-3: #b8322a;
   --vp-c-brand-soft: rgba(239, 122, 112, 0.14);
-  --vp-c-bg: #17140f;
-  --vp-c-bg-alt: #1e1a14;
-  --vp-c-bg-soft: #262119;
-  --vp-c-bg-elv: #211c16;
-  --vp-c-divider: #322b22;
-  --vp-c-gutter: #0f0d0a;
-  --vp-c-text-1: #efe6d1;
-  --vp-c-text-2: #bdb19b;
-  --vp-sidebar-bg-color: #1e1a14;
+  --vp-c-divider: rgba(239, 230, 209, 0.14);
+  --vp-c-gutter: rgba(239, 230, 209, 0.14);
+  --vp-c-text-3: #8f846f;
+  --vp-code-bg: rgba(239, 230, 209, 0.08);
+  --vp-code-color: #f0a197;
 }
 
+/* Paper grain everywhere the page shows. */
+body,
+.VPNav,
+.VPNavBar,
+.VPNavBar .content-body,
+.VPNavBar .title,
+.VPSidebar,
+.VPLocalNav {
+  background-color: var(--paper) !important;
+  background-image: var(--grain);
+}
+
+/* Square corners, like a printed page. */
+.VPNavBarSearch .DocSearch-Button,
+.VPButton,
+.vp-doc div[class*="language-"],
+.custom-block,
+.VPFlyout .menu,
+.VPMenu,
+.pager-link,
+.VPLocalSearchBox .shell {
+  border-radius: 2px !important;
+}
+
+/* Top bar: one ink line under it, brand set in Bricolage with the kanji beside it. */
+.VPNavBar,
+.VPNavBar .content-body,
+.VPNavBarTitle .title {
+  border-bottom: 0 !important;
+}
+.VPNavBar .divider { display: none; }
+.VPNav { border-bottom: 2px solid var(--ink); }
+.VPNavBarTitle .title {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.VPNavBarTitle .title::after {
+  content: "絆";
+  margin-left: 0.45rem;
+  color: var(--cord);
+  font-weight: 700;
+}
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .button { font-weight: 550; }
+.VPNavBarMenuLink.active {
+  color: var(--ink) !important;
+  text-decoration: underline 2px var(--cord);
+  text-underline-offset: 6px;
+}
+
+.VPNavBarSearch .DocSearch-Button {
+  background: var(--paper-3) !important;
+  border: 1.5px solid var(--ink) !important;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+@media (max-width: 767px) {
+  .VPNavBarSearch .DocSearch-Button { border: 0 !important; box-shadow: none; background: transparent !important; }
+}
+
+/* Sidebar: a contents list on the same paper, each group hung on a thin line. */
+.VPSidebar { border-right: 1.5px solid var(--vp-c-divider); }
+.VPSidebar .group + .group { border-top: 0 !important; padding-top: 6px !important; }
+.VPSidebarItem.level-0 { padding-bottom: 14px; }
+.VPSidebarItem.level-0 > .item .text {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--vp-c-text-3);
+}
+.VPSidebarItem.level-0 > .items {
+  border-left: 1.5px solid var(--vp-c-divider);
+  margin-left: 4px;
+  padding-left: 14px;
+}
+.VPSidebarItem.level-1 .item { position: relative; }
+.VPSidebarItem.level-1 .text { font-size: 0.95rem; color: var(--ink-2); }
+.VPSidebarItem.level-1 .link:hover .text { color: var(--ink); }
+.VPSidebarItem.level-1.is-active > .item .text {
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+/* The page you're on is tied on: a red knot on the contents line. */
+.VPSidebarItem.level-1.is-active > .item::before {
+  content: "";
+  position: absolute;
+  left: -20.75px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  background: var(--cord);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.VPSidebarItem .indicator { display: none; }
+
+/* Headings in Bricolage; the page title sits over the plum-branch divider from the prints. */
 .vp-doc h1,
 .vp-doc h2,
-.VPNavBarTitle .title {
+.vp-doc h3 {
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
-.vp-doc h1 { font-weight: 600; }
-.vp-doc h2 { font-weight: 575; border-top: 0; }
+.vp-doc h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  padding-bottom: 48px;
+  margin-bottom: 18px;
+  background: var(--divider-art) no-repeat left bottom / min(560px, 100%) auto;
+}
+.vp-doc h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-top: 0;
+  margin-top: 56px;
+  padding-top: 0;
+}
+.vp-doc h3 { font-size: 1.15rem; font-weight: 600; color: var(--indigo); }
+.vp-doc p,
+.vp-doc li { font-size: 1.03rem; line-height: 1.75; }
+.vp-doc a {
+  color: var(--ink);
+  text-decoration: underline 1.5px var(--cord);
+  text-underline-offset: 3px;
+}
+.vp-doc a:hover { color: var(--cord); }
+.vp-doc ol > li::marker {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+  color: var(--cord);
+}
+.vp-doc strong { font-weight: 650; }
+
+/* Notes and warnings: printed slips with a coloured edge. */
+.vp-doc .custom-block {
+  border: 1.5px solid var(--ink) !important;
+  border-left-width: 6px !important;
+  box-shadow: var(--print);
+  background: var(--paper-3) !important;
+  color: var(--ink) !important;
+}
+.vp-doc .custom-block.tip { border-left-color: var(--indigo) !important; }
+.vp-doc .custom-block.warning { border-left-color: #c58a1e !important; }
+.vp-doc .custom-block.danger { border-left-color: var(--cord) !important; }
+.vp-doc .custom-block .custom-block-title {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+}
+
+.vp-doc div[class*="language-"] { border: 1.5px solid var(--vp-c-divider); }
+
+/* "On this page": a slip pinned beside the text. */
+.VPDocAsideOutline {
+  background: var(--paper-3);
+  border: 1.5px solid var(--ink) !important;
+  box-shadow: var(--print);
+  padding: 14px 16px 12px !important;
+  margin-right: 6px;
+}
+.VPDoc .aside-curtain { display: none; }
+.VPDocAsideOutline .content { border-left: 0 !important; padding-left: 0 !important; }
+.VPDocAsideOutline .outline-title {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.VPDocAsideOutline .outline-marker { display: none; }
+.VPDocAsideOutline .outline-link.active { color: var(--cord) !important; font-weight: 600; }
+
+/* Previous / next: printed cards that lift when pointed at. */
+.pager-link {
+  border: 1.5px solid var(--ink) !important;
+  background: var(--paper-3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.pager-link:hover { transform: translate(-2px, -2px); box-shadow: var(--print); }
+.pager-link .title { color: var(--ink) !important; font-family: "Bricolage Grotesque", sans-serif; }
+
+.VPFooter { border-top: 2px solid var(--ink) !important; background: transparent !important; }
 
 .vp-doc .steps-note { color: var(--vp-c-text-2); }
+
+@media (max-width: 959px) {
+  .VPLocalNav { border-bottom: 1.5px solid var(--vp-c-divider) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pager-link { transition: none; }
+}
