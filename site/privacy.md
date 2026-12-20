@@ -53,7 +53,7 @@ Kizuna doesn't collect personal information from anyone, including children.
 
 ## Changes
 
-If this policy changes, the new version will be posted on this page with a new date. Every change is public in [this site's GitHub repository](https://github.com/ohimeee/ohimeee.github.io).
+If this policy changes, the new version will be posted on this page with a new date. Every change is public in [this site's GitHub repository](https://github.com/kizunaorg/kizunaorg.github.io).
 
 ## Contact
 

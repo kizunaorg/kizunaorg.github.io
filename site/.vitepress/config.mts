@@ -71,7 +71,7 @@ export default defineConfig({
     search: { provider: "local" },
     socialLinks: [{ icon: "github", link: "https://github.com/ohimeee/Kizuna" }],
     editLink: {
-      pattern: "https://github.com/ohimeee/ohimeee.github.io/edit/main/site/:path",
+      pattern: "https://github.com/kizunaorg/kizunaorg.github.io/edit/main/site/:path",
       text: "Suggest a change to this page",
     },
     footer: {
